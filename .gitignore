@@ -1,0 +1,17 @@
+# build Ä¿Â¼
+build/
+cmake-build-*/
+
+# CLion
+.idea/
+
+# ±àÒë²úÎï
+*.o
+*.obj
+*.exe
+*.a
+*.lib
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
