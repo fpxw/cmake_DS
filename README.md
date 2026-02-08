@@ -1,6 +1,5 @@
 # 一、前言
-本节所以代码均可在[CMake_Template](https://github.com/AidenYuanDev/CMake_Template)仓库中找到。
-支持对不同模块进行`gtest`单元测试
+Clion 打开直接运行main文件
 
 ## 项目构建
 ```c
@@ -19,10 +18,8 @@ CMake能够生成适用于多种平台（如Windows、Linux、macOS等）的构�
 ## 2 解耦项目，提高项目的可维护性
 CMake的模块化和配置管理特性使得项目的配置文件更容易理解和维护。
 
-> 这里我只说我喜欢`CMake`的点。
 
-# 三、作者喜欢的结构
-如果有`CMake`基础，直接用就可以了。
+# 三、工程结构
 
 ```bash
 .
@@ -37,9 +34,6 @@ CMake的模块化和配置管理特性使得项目的配置文件更容易理解
 │   │   │   └── add.h
 │   │   ├── src
 │   │   │   └── add.cpp
-│   │   └── test
-│   │       ├── CMakeLists.txt
-│   │       └── module1_test.cpp
 │   ├── CMakeLists.txt
 │   └── sub
 │       ├── CMakeLists.txt
@@ -56,10 +50,8 @@ CMake的模块化和配置管理特性使得项目的配置文件更容易理解
 ├── README.md
 ├── src
 │   ├── CMakeLists.txt
-│   └── main.cpp
-└── test
-    ├── CMakeLists.txt
-    └── test_add.cpp
+│   └── main1.cpp
+│   └── main2.cpp
 
 ```
 
@@ -157,9 +149,6 @@ endif()
 ```c
 option(<variable> "<help_text>" [value])
 ```
-# 测试
-- [`enable_testing()`](https://cmake.org/cmake/help/latest/command/enable_testing.html#command:enable_testing "enable_testing") ：启用测试
-
 # 生成器表达式
 - `<CONFIG:cfgs>` ：构建类型
 	- Debug
@@ -182,34 +171,3 @@ option(<variable> "<help_text>" [value])
 - **CMAKE_RUNTIME_OUTPUT_DIRECTORY** ：可执行文件输出路径
 - **CMAKE_LIBRARY_OUTPUT_DIRECTORY** ：动态库输出路径
 - **CMAKE_ARCHIVE_OUTPUT_DIRECTORY** ：静态库输出路径
-
-# 查找依赖
-- 使用`PkgConfig`
-```c
-// 安装 PkgConfig
-sudo apt install PkgConfig -y
-// 在cmake中添加
-find_package(Pkg REQUIRED)
-```
-- 使用`FetchContent` 添加依赖(国外用户)
-```c
-// 这里以GTest为例子
-include(FetchContent)
-
-# 添加 Google Test
-FetchContent_Declare(
-  googletest
-  GIT_REPOSITORY https://github.com/google/googletest.git
-  GIT_TAG       main 
-)
-# For Windows: Prevent overriding the parent project's compiler/linker settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-# gmock
-set(BUILD_GMOCK OFF CACHE BOOL "" FORCE) 
-# gtest
-set(BUILD_GTEST ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
-```
-
-
-# cmake_DS

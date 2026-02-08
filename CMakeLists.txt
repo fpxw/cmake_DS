@@ -19,7 +19,6 @@ include(FindDependencies)     # 查找依赖库
 add_subdirectory(libs)   # INTERFACE / header-only 库
 add_subdirectory(core)   # 核心模块库
 add_subdirectory(src)    # 可执行文件（main）
-add_subdirectory(test)   # 测试
 
 # -----------------------
 # 全局编译选项
